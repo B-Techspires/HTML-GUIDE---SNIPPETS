@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- The viewport meta tag ensures proper rendering and touch zooming on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Primary meta tags for SEO and social sharing -->
+    <meta name="description" content="Complete HTML5 Master Reference - Learning guide, teaching reference, and daily coding resource">
+    <meta name="keywords" content="HTML5, Web Standards, Front-End Development, Semantic HTML, Accessibility">
+    <meta name="author" content="Web Standards Instructor">
+    <title>HTML5 Master Reference: Complete Guide & Snippets</title>
+    <!-- Internal CSS for standalone functionality -->
+    <style>
+        /* CSS Reset for consistent baseline */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Base typography and colors */
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        nav {
+            background: var(--dark);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: var(--primary);
+        }
+        
+        /* Main content sections */
+        main {
+            display: grid;
+            gap: 3rem;
+        }
+        
+        section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        h1, h2, h3, h4 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        h1 { font-size: 2.5rem; }
+        h2 { 
+            font-size: 2rem; 
+            color: var(--primary);
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--border);
+            margin-top: 2rem;
+        }
+        h3 { font-size: 1.5rem; color: var(--secondary); }
+        h4 { font-size: 1.2rem; }
+        
+        /* Code and examples */
+        .example-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        code {
+            background: #e2e8f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Forms */
+        input, select, textarea {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        /* Accessibility focus states */
+        :focus {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            nav ul { flex-direction: column; align-items: center; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            section { padding: 1rem; }
+        }
+        
+        /* Snippet styling */
+        .snippet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .snippet {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .snippet:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .snippet-header {
+            background: var(--dark);
+            color: white;
+            padding: 1rem;
+            font-weight: bold;
+        }
+        
+        .snippet-content {
+            padding: 1rem;
+        }
+        
+        /* Utility classes */
+        .note {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning {
+            background: #fee2e2;
+            border-left: 4px solid var(--danger);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .success {
+            background: #d1fae5;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+        PAGE HEADER - Main title and introduction
+    ============================================= -->
+    <header>
+        <h1>📘 HTML5 Master Reference</h1>
+        <p>A complete learning guide, teaching reference, and daily coding resource</p>
+        <p><small>Pure HTML5 with comprehensive examples and reusable snippets</small></p>
+    </header>
+
+    <!-- ============================================
+        MAIN NAVIGATION - Jump to sections
+    ============================================= -->
+    <nav aria-label="Main Navigation">
+        <!-- Using semantic nav with aria-label for accessibility -->
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#structure">Document Structure</a></li>
+            <li><a href="#text">Text Elements</a></li>
+            <li><a href="#links-media">Links & Media</a></li>
+            <li><a href="#lists-tables">Lists & Tables</a></li>
+            <li><a href="#forms">Forms</a></li>
+            <li><a href="#semantic">Semantic HTML</a></li>
+            <li><a href="#embedding">Embedding</a></li>
+            <li><a href="#advanced">Advanced Features</a></li>
+            <li><a href="#accessibility">Accessibility & SEO</a></li>
+            <li><a href="#snippets">Ready Snippets</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============================================
+        MAIN CONTENT AREA - All learning sections
+    ============================================= -->
+    <main>
+        <!-- 
+            SECTION 1: HTML INTRODUCTION
+            Beginner level - What HTML is and how it works
+        -->
+        <section id="introduction">
+            <h2>1️⃣ HTML Introduction</h2>
+            
+            <article>
+                <h3>What is HTML?</h3>
+                <p><strong>HTML (HyperText Markup Language)</strong> is the standard markup language for documents designed to be displayed in a web browser.</p>
+                
+                <div class="example-box">
+                    <h4>Key Characteristics:</h4>
+                    <ul>
+                        <li><strong>Markup Language:</strong> Uses tags to define elements</li>
+                        <li><strong>Structure Only:</strong> Defines content structure, not appearance</li>
+                        <li><strong>HyperText:</strong> Can link documents together</li>
+                        <li><strong>Platform Independent:</strong> Works across all devices</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article>
+                <h3>How Browsers Interpret HTML</h3>
+                <p>Browsers parse HTML documents to create the Document Object Model (DOM) tree:</p>
+                <ol>
+                    <li>Fetch HTML document from server</li>
+                    <li>Parse HTML into tokens</li>
+                    <li>Build DOM tree structure</li>
+                    <li>Render visual representation</li>
+                </ol>
+            </article>
+
+            <article>
+                <h3>HTML vs CSS vs JavaScript</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Technology</th>
+                            <th>Purpose</th>
+                            <th>File Extension</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>HTML</strong></td>
+                            <td>Structure and content</td>
+                            <td>.html, .htm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CSS</strong></td>
+                            <td>Presentation and styling</td>
+                            <td>.css</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JavaScript</strong></td>
+                            <td>Behavior and interactivity</td>
+                            <td>.js</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="note">
+                    <p><strong>Analogy:</strong> HTML is the house structure, CSS is the paint and decoration, JavaScript is the electricity and plumbing.</p>
+                </div>
+            </article>
+        </section>
+        <!-- End of Introduction Section -->
+
+        <!-- 
+            SECTION 2: HTML DOCUMENT STRUCTURE
+            Beginner level - Basic document setup
+        -->
+        <section id="structure">
+            <h2>2️⃣ HTML Document Structure</h2>
+            
+            <article>
+                <h3>The DOCTYPE Declaration</h3>
+                <p>The <code>&lt;!DOCTYPE html&gt;</code> declaration must be the first line in your HTML document. It tells the browser this is an HTML5 document.</p>
+                
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;!-- This is an HTML5 document --&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>HTML Element and Language Attribute</h3>
+                <p>The <code>&lt;html&gt;</code> element wraps all content on the page. The <code>lang</code> attribute is crucial for accessibility and SEO.</p>
+                
+                <pre><code>&lt;html lang="en"&gt;
+&lt;!-- lang="en" specifies English language content --&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Head Section - Metadata</h3>
+                <p>The <code>&lt;head&gt;</code> contains meta information, links to resources, and the page title.</p>
+                
+                <pre><code>&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt; &lt;!-- Character encoding --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;!-- Viewport for responsive design --&gt;
+    &lt;title&gt;Page Title&lt;/title&gt; &lt;!-- Appears in browser tab --&gt;
+    &lt;meta name="description" content="Page description for SEO"&gt;
+    &lt;meta name="keywords" content="HTML, CSS, JavaScript"&gt;
+    &lt;meta name="author" content="Author Name"&gt;
+&lt;/head&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Body Section - Visible Content</h3>
+                <p>The <code>&lt;body&gt;</code> element contains all content that appears in the browser window.</p>
+                
+                <pre><code>&lt;body&gt;
+    &lt;!-- All visible content goes here --&gt;
+    &lt;h1&gt;Main Heading&lt;/h1&gt;
+    &lt;p&gt;Paragraph content.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>HTML Comments</h3>
+                <p>Comments are ignored by browsers but help developers document code.</p>
+                
+                <pre><code>&lt;!-- This is a single-line comment --&gt;
+
+&lt;!-- 
+    This is a 
+    multi-line comment 
+--&gt;
+
+&lt;!-- Comments should explain WHY, not WHAT --&gt;</code></pre>
+            </article>
+        </section>
+        <!-- End of Document Structure Section -->
+
+        <!-- 
+            SECTION 3: TEXT & CONTENT ELEMENTS
+            Beginner level - Basic text formatting
+        -->
+        <section id="text">
+            <h2>3️⃣ Text & Content Elements</h2>
+            
+            <article>
+                <h3>Headings (h1-h6)</h3>
+                <p>Headings define document structure and hierarchy. Use only one <code>&lt;h1&gt;</code> per page.</p>
+                
+                <div class="example-box">
+                    <h1>Main Title (h1)</h1>
+                    <h2>Section Heading (h2)</h2>
+                    <h3>Sub-section (h3)</h3>
+                    <h4>Sub-sub-section (h4)</h4>
+                    <h5>Minor heading (h5)</h5>
+                    <h6>Least important (h6)</h6>
+                </div>
+                
+                <div class="warning">
+                    <p><strong>Important:</strong> Never use headings for styling purposes. Use CSS for visual size changes.</p>
+                </div>
+            </article>
+
+            <article>
+                <h3>Paragraphs and Text Formatting</h3>
+                
+                <pre><code>&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;p&gt;
+    &lt;strong&gt;Strong importance&lt;/strong&gt; &lt;!-- Semantic importance --&gt;
+    &lt;b&gt;Bold&lt;/b&gt; &lt;!-- Visual only, no semantic meaning --&gt;
+    &lt;em&gt;Emphasized text&lt;/em&gt; &lt;!-- Semantic emphasis --&gt;
+    &lt;i&gt;Italic&lt;/i&gt; &lt;!-- Visual only --&gt;
+    &lt;mark&gt;Highlighted text&lt;/mark&gt;
+    &lt;small&gt;Small print&lt;/small&gt;
+    &lt;del&gt;Deleted text&lt;/del&gt;
+    &lt;ins&gt;Inserted text&lt;/ins&gt;
+    H&lt;sub&gt;2&lt;/sub&gt;O &lt;!-- Subscript --&gt;
+    x&lt;sup&gt;2&lt;/sup&gt; &lt;!-- Superscript --&gt;
+&lt;/p&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Quotes and Citations</h3>
+                
+                <pre><code>&lt;blockquote cite="https://example.com"&gt;
+    &lt;p&gt;This is a long quotation that should be set off from the main text.&lt;/p&gt;
+    &lt;footer&gt;— Author Name, &lt;cite&gt;Source Title&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;According to &lt;cite&gt;the specification&lt;/cite&gt;, &lt;q&gt;short quotes use the q element&lt;/q&gt;.&lt;/p&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Line Breaks and Horizontal Rules</h3>
+                
+                <pre><code>&lt;p&gt;First line&lt;br&gt;Second line&lt;/p&gt;
+&lt;!-- br is for line breaks within text --&gt;
+
+&lt;hr&gt;
+&lt;!-- hr represents a thematic break between content --&gt;</code></pre>
+            </article>
+        </section>
+        <!-- End of Text Elements Section -->
+
+        <!-- 
+            SECTION 4: LINKS & MEDIA
+            Beginner/Intermediate level - Multimedia content
+        -->
+        <section id="links-media">
+            <h2>4️⃣ Links & Media</h2>
+            
+            <article>
+                <h3>Anchor Tags (Links)</h3>
+                
+                <pre><code>&lt;!-- Absolute URL --&gt;
+&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;
+    External Link (opens in new tab)
+&lt;/a&gt;
+
+&lt;!-- Relative URL --&gt;
+&lt;a href="/about.html"&gt;About Page&lt;/a&gt;
+
+&lt;!-- Page anchor --&gt;
+&lt;a href="#section-id"&gt;Jump to Section&lt;/a&gt;
+
+&lt;!-- Email link --&gt;
+&lt;a href="mailto:contact@example.com"&gt;Email Us&lt;/a&gt;
+
+&lt;!-- Telephone link --&gt;
+&lt;a href="tel:+1234567890"&gt;Call Now&lt;/a&gt;
+
+&lt;!-- Download link --&gt;
+&lt;a href="/file.pdf" download&gt;Download PDF&lt;/a&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Images</h3>
+                
+                <pre><code>&lt;!-- Basic image with required alt attribute --&gt;
+&lt;img src="image.jpg" alt="Descriptive text about the image" width="800" height="600"&gt;
+
+&lt;!-- Responsive image with srcset --&gt;
+&lt;img src="image-small.jpg"
+     srcset="image-small.jpg 400w, image-medium.jpg 800w, image-large.jpg 1200w"
+     sizes="(max-width: 600px) 400px, (max-width: 1200px) 800px, 1200px"
+     alt="Responsive image description"
+     loading="lazy"&gt; &lt;!-- Lazy loading for performance --&gt;
+
+&lt;!-- Decorative image with empty alt --&gt;
+&lt;img src="decorative.jpg" alt=""&gt;</code></pre>
+                
+                <div class="note">
+                    <p><strong>Accessibility Rule:</strong> Every <code>&lt;img&gt;</code> must have an <code>alt</code> attribute. Use empty <code>alt=""</code> for decorative images.</p>
+                </div>
+            </article>
+
+            <article>
+                <h3>Audio and Video</h3>
+                
+                <pre><code>&lt;!-- Audio player --&gt;
+&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio.ogg" type="audio/ogg"&gt;
+    &lt;p&gt;Your browser doesn't support HTML5 audio.&lt;/p&gt;
+&lt;/audio&gt;
+
+&lt;!-- Video player --&gt;
+&lt;video controls width="640" height="360" poster="thumbnail.jpg"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+    &lt;track src="captions.vtt" kind="subtitles" srclang="en" label="English"&gt;
+    &lt;p&gt;Your browser doesn't support HTML5 video.&lt;/p&gt;
+&lt;/video&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Figures and Captions</h3>
+                
+                <pre><code>&lt;figure&gt;
+    &lt;img src="chart.jpg" alt="Sales growth chart showing 20% increase"&gt;
+    &lt;figcaption&gt;Figure 1: Quarterly sales growth for 2023&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;figure&gt;
+    &lt;blockquote&gt;
+        &lt;p&gt;The only way to do great work is to love what you do.&lt;/p&gt;
+    &lt;/blockquote&gt;
+    &lt;figcaption&gt;— Steve Jobs, &lt;cite&gt;Stanford Commencement Address&lt;/cite&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+            </article>
+        </section>
+        <!-- End of Links & Media Section -->
+
+        <!-- 
+            SECTION 5: LISTS & TABLES
+            Intermediate level - Data presentation
+        -->
+        <section id="lists-tables">
+            <h2>5️⃣ Lists & Tables</h2>
+            
+            <article>
+                <h3>Lists</h3>
+                
+                <pre><code>&lt;!-- Unordered list (bullets) --&gt;
+&lt;ul&gt;
+    &lt;li&gt;First item&lt;/li&gt;
+    &lt;li&gt;Second item&lt;/li&gt;
+    &lt;li&gt;Third item&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Ordered list (numbered) --&gt;
+&lt;ol type="1" start="1"&gt;
+    &lt;li&gt;Step one&lt;/li&gt;
+    &lt;li&gt;Step two&lt;/li&gt;
+    &lt;li&gt;Step three&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Description list --&gt;
+&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+    
+    &lt;dt&gt;JS&lt;/dt&gt;
+    &lt;dd&gt;JavaScript&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;!-- Nested list --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Main item 1
+        &lt;ul&gt;
+            &lt;li&gt;Sub item 1.1&lt;/li&gt;
+            &lt;li&gt;Sub item 1.2&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Tables with Accessibility</h3>
+                
+                <pre><code>&lt;table&gt;
+    &lt;caption&gt;Monthly Sales Report 2023&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope="col"&gt;Month&lt;/th&gt;
+            &lt;th scope="col"&gt;Revenue&lt;/th&gt;
+            &lt;th scope="col"&gt;Expenses&lt;/th&gt;
+            &lt;th scope="col"&gt;Profit&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;January&lt;/th&gt;
+            &lt;td&gt;$10,000&lt;/td&gt;
+            &lt;td&gt;$4,000&lt;/td&gt;
+            &lt;td&gt;$6,000&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;February&lt;/th&gt;
+            &lt;td&gt;$12,000&lt;/td&gt;
+            &lt;td&gt;$5,000&lt;/td&gt;
+            &lt;td&gt;$7,000&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;th scope="row"&gt;Total&lt;/th&gt;
+            &lt;td&gt;$22,000&lt;/td&gt;
+            &lt;td&gt;$9,000&lt;/td&gt;
+            &lt;td&gt;$13,000&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+                
+                <div class="success">
+                    <p><strong>Accessibility Best Practices:</strong></p>
+                    <ul>
+                        <li>Use <code>scope="col"</code> for column headers</li>
+                        <li>Use <code>scope="row"</code> for row headers</li>
+                        <li>Always include <code>&lt;caption&gt;</code> for table description</li>
+                        <li>Use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code> for structure</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+        <!-- End of Lists & Tables Section -->
+
+        <!-- 
+            SECTION 6: FORMS & INPUTS
+            Intermediate/Advanced level - User input handling
+        -->
+        <section id="forms">
+            <h2>6️⃣ Forms & Inputs (Detailed)</h2>
+            
+            <article>
+                <h3>Form Structure</h3>
+                
+                <pre><code>&lt;form action="/submit" method="POST" novalidate&gt;
+    &lt;!-- All form controls go here --&gt;
+&lt;/form&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Input Types with Validation</h3>
+                
+                <div class="example-box">
+                    <form style="display: grid; gap: 1rem; padding: 1rem; background: #f8fafc;">
+                        <!-- Text input -->
+                        <div>
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required minlength="2" maxlength="100" placeholder="Enter your name">
+                        </div>
+                        
+                        <!-- Email input -->
+                        <div>
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="user@example.com">
+                        </div>
+                        
+                        <!-- Password input -->
+                        <div>
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" name="password" required minlength="8" pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$">
+                        </div>
+                        
+                        <!-- Number input -->
+                        <div>
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" min="1" max="10" step="1" value="1">
+                        </div>
+                        
+                        <!-- Date input -->
+                        <div>
+                            <label for="birthdate">Birth Date</label>
+                            <input type="date" id="birthdate" name="birthdate">
+                        </div>
+                        
+                        <!-- Color input -->
+                        <div>
+                            <label for="color">Favorite Color</label>
+                            <input type="color" id="color" name="color" value="#2563eb">
+                        </div>
+                        
+                        <!-- Range input -->
+                        <div>
+                            <label for="volume">Volume: <span id="volume-value">50</span>%</label>
+                            <input type="range" id="volume" name="volume" min="0" max="100" value="50">
+                        </div>
+                        
+                        <!-- File input -->
+                        <div>
+                            <label for="file">Upload File</label>
+                            <input type="file" id="file" name="file" accept=".pdf,.doc,.docx">
+                        </div>
+                        
+                        <!-- Checkbox -->
+                        <div>
+                            <input type="checkbox" id="subscribe" name="subscribe" checked>
+                            <label for="subscribe">Subscribe to newsletter</label>
+                        </div>
+                        
+                        <!-- Radio buttons -->
+                        <fieldset>
+                            <legend>Preferred Contact Method</legend>
+                            <div>
+                                <input type="radio" id="contact-email" name="contact" value="email" checked>
+                                <label for="contact-email">Email</label>
+                            </div>
+                            <div>
+                                <input type="radio" id="contact-phone" name="contact" value="phone">
+                                <label for="contact-phone">Phone</label>
+                            </div>
+                        </fieldset>
+                        
+                        <!-- Select dropdown -->
+                        <div>
+                            <label for="country">Country</label>
+                            <select id="country" name="country">
+                                <option value="">Select a country</option>
+                                <option value="us">United States</option>
+                                <option value="ca">Canada</option>
+                                <option value="uk">United Kingdom</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Textarea -->
+                        <div>
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Enter your message"></textarea>
+                        </div>
+                        
+                        <!-- Submit button -->
+                        <button type="submit">Submit Form</button>
+                    </form>
+                </div>
+                
+                <pre><code>&lt;!-- Complete form example with all input types --&gt;
+&lt;form action="/submit" method="POST"&gt;
+    
+    &lt;!-- Text input with validation --&gt;
+    &lt;label for="username"&gt;Username:&lt;/label&gt;
+    &lt;input type="text" id="username" name="username" 
+           required minlength="3" maxlength="20" 
+           pattern="[A-Za-z0-9]+" 
+           placeholder="Enter username"&gt;
+    
+    &lt;!-- Email with multiple attributes --&gt;
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" 
+           required multiple 
+           placeholder="user@example.com"&gt;
+    
+    &lt;!-- Password with pattern --&gt;
+    &lt;label for="password"&gt;Password:&lt;/label&gt;
+    &lt;input type="password" id="password" name="password" 
+           required minlength="8" 
+           pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$"&gt;
+    
+    &lt;!-- Number with range --&gt;
+    &lt;label for="age"&gt;Age:&lt;/label&gt;
+    &lt;input type="number" id="age" name="age" 
+           min="18" max="100" step="1" value="25"&gt;
+    
+    &lt;!-- Date input --&gt;
+    &lt;label for="birthdate"&gt;Birth Date:&lt;/label&gt;
+    &lt;input type="date" id="birthdate" name="birthdate" 
+           min="1900-01-01" max="2023-12-31"&gt;
+    
+    &lt;!-- File upload --&gt;
+    &lt;label for="resume"&gt;Upload Resume:&lt;/label&gt;
+    &lt;input type="file" id="resume" name="resume" 
+           accept=".pdf,.doc,.docx"&gt;
+    
+    &lt;!-- Checkboxes --&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Interests&lt;/legend&gt;
+        &lt;input type="checkbox" id="coding" name="interests" value="coding"&gt;
+        &lt;label for="coding"&gt;Coding&lt;/label&gt;
+        
+        &lt;input type="checkbox" id="design" name="interests" value="design"&gt;
+        &lt;label for="design"&gt;Design&lt;/label&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;!-- Radio buttons --&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Experience Level&lt;/legend&gt;
+        &lt;input type="radio" id="beginner" name="level" value="beginner"&gt;
+        &lt;label for="beginner"&gt;Beginner&lt;/label&gt;
+        
+        &lt;input type="radio" id="intermediate" name="level" value="intermediate"&gt;
+        &lt;label for="intermediate"&gt;Intermediate&lt;/label&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;!-- Select dropdown --&gt;
+    &lt;label for="country"&gt;Country:&lt;/label&gt;
+    &lt;select id="country" name="country" required&gt;
+        &lt;option value=""&gt;Select a country&lt;/option&gt;
+        &lt;option value="us"&gt;United States&lt;/option&gt;
+        &lt;option value="ca"&gt;Canada&lt;/option&gt;
+    &lt;/select&gt;
+    
+    &lt;!-- Textarea --&gt;
+    &lt;label for="comments"&gt;Comments:&lt;/label&gt;
+    &lt;textarea id="comments" name="comments" 
+              rows="4" cols="50" 
+              placeholder="Enter your comments"&gt;&lt;/textarea&gt;
+    
+    &lt;!-- Submit and reset buttons --&gt;
+    &lt;button type="submit"&gt;Submit&lt;/button&gt;
+    &lt;button type="reset"&gt;Reset&lt;/button&gt;
+    
+&lt;/form&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Form Accessibility Features</h3>
+                
+                <div class="success">
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Always use <code>&lt;label&gt;</code> with <code>for</code> attribute matching <code>id</code></li>
+                        <li>Group related controls with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code></li>
+                        <li>Use <code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code> for validation</li>
+                        <li>Provide clear error messages and instructions</li>
+                        <li>Ensure proper tab order with <code>tabindex</code> when needed</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+        <!-- End of Forms Section -->
+
+        <!-- 
+            SECTION 7: SEMANTIC HTML
+            Advanced level - Meaningful structure
+        -->
+        <section id="semantic">
+            <h2>7️⃣ Semantic HTML (Very Important)</h2>
+            
+            <article>
+                <h3>Why Semantic HTML Matters</h3>
+                <p>Semantic elements clearly describe their meaning to both browser and developer.</p>
+                
+                <div class="note">
+                    <p><strong>Benefits:</strong> Better SEO, improved accessibility, easier maintenance, cleaner code.</p>
+                </div>
+            </article>
+
+            <article>
+                <h3>Common Semantic Elements</h3>
+                
+                <pre><code>&lt;!-- Page structure with semantic elements --&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Website Title&lt;/h1&gt;
+        &lt;p&gt;Tagline or description&lt;/p&gt;
+    &lt;/header&gt;
+    
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+    
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;header&gt;
+                &lt;h2&gt;Article Title&lt;/h2&gt;
+                &lt;p&gt;Published on &lt;time datetime="2023-10-01"&gt;October 1, 2023&lt;/time&gt;&lt;/p&gt;
+            &lt;/header&gt;
+            
+            &lt;section&gt;
+                &lt;h3&gt;Section Heading&lt;/h3&gt;
+                &lt;p&gt;Article content...&lt;/p&gt;
+            &lt;/section&gt;
+            
+            &lt;aside&gt;
+                &lt;h4&gt;Related Content&lt;/h4&gt;
+                &lt;p&gt;Additional information...&lt;/p&gt;
+            &lt;/aside&gt;
+            
+            &lt;footer&gt;
+                &lt;p&gt;Article footer with tags or author info&lt;/p&gt;
+            &lt;/footer&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+    
+    &lt;aside&gt;
+        &lt;h3&gt;Sidebar&lt;/h3&gt;
+        &lt;p&gt;Side content like ads or related links&lt;/p&gt;
+    &lt;/aside&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2023 Company Name. All rights reserved.&lt;/p&gt;
+        &lt;address&gt;Contact: &lt;a href="mailto:info@example.com"&gt;info@example.com&lt;/a&gt;&lt;/address&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Semantic Element Guide</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Element</th>
+                            <th>Purpose</th>
+                            <th>Example Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>&lt;header&gt;</code></td>
+                            <td>Introductory content</td>
+                            <td>Page header, article header</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;nav&gt;</code></td>
+                            <td>Navigation links</td>
+                            <td>Main menu, table of contents</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;main&gt;</code></td>
+                            <td>Dominant content</td>
+                            <td>Primary content area</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;article&gt;</code></td>
+                            <td>Self-contained composition</td>
+                            <td>Blog post, news article</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;section&gt;</code></td>
+                            <td>Thematic grouping</td>
+                            <td>Chapter, tab content</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;aside&gt;</code></td>
+                            <td>Tangentially related content</td>
+                            <td>Sidebar, pull quotes</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;footer&gt;</code></td>
+                            <td>Closing content</td>
+                            <td>Page footer, article footer</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;figure&gt;</code></td>
+                            <td>Self-contained flow content</td>
+                            <td>Images, charts, code snippets</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;figcaption&gt;</code></td>
+                            <td>Caption for figure</td>
+                            <td>Description of image/chart</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;time&gt;</code></td>
+                            <td>Machine-readable time</td>
+                            <td>Publication dates, event times</td>
+                        </tr>
+                        <tr>
+                            <td><code>&lt;mark&gt;</code></td>
+                            <td>Highlighted text</td>
+                            <td>Search results, important text</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+        <!-- End of Semantic HTML Section -->
+
+        <!-- 
+            SECTION 8: EMBEDDING & IFRAME CONTENT
+            Intermediate level - External content
+        -->
+        <section id="embedding">
+            <h2>8️⃣ Embedding & Iframe Content</h2>
+            
+            <article>
+                <h3>Iframes</h3>
+                
+                <pre><code>&lt;!-- Basic iframe --&gt;
+&lt;iframe src="https://example.com" 
+        title="Example Website" 
+        width="800" 
+        height="600" 
+        loading="lazy"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Iframe with sandbox for security --&gt;
+&lt;iframe src="https://example.com"
+        sandbox="allow-scripts allow-same-origin"
+        title="Sandboxed content"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- Fallback content --&gt;
+&lt;iframe src="https://example.com" title="Example"&gt;
+    &lt;p&gt;Your browser does not support iframes.&lt;/p&gt;
+&lt;/iframe&gt;</code></pre>
+                
+                <div class="warning">
+                    <p><strong>Security Note:</strong> Always use <code>sandbox</code> attribute for untrusted content. Use <code>loading="lazy"</code> for performance.</p>
+                </div>
+            </article>
+
+            <article>
+                <h3>Embedding Maps and Media</h3>
+                
+                <pre><code>&lt;!-- Google Maps embed --&gt;
+&lt;iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316e11eb69%3A0x7d3b5685e7c7d77d!2sStatue%20of%20Liberty!5e0!3m2!1sen!2sus!4v1234567890"
+        width="600" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- YouTube video embed --&gt;
+&lt;iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+        title="YouTube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+            </article>
+        </section>
+        <!-- End of Embedding Section -->
+
+        <!-- 
+            SECTION 9: ADVANCED HTML FEATURES
+            Advanced level - Modern HTML capabilities
+        -->
+        <section id="advanced">
+            <h2>9️⃣ Advanced HTML Features</h2>
+            
+            <article>
+                <h3>Data Attributes</h3>
+                
+                <pre><code>&lt;div id="user-card" 
+     data-user-id="12345" 
+     data-user-role="admin" 
+     data-created="2023-10-01"&gt;
+    User Information
+&lt;/div&gt;
+
+&lt;!-- Accessible via JavaScript --&gt;
+&lt;script&gt;
+    const card = document.getElementById('user-card');
+    console.log(card.dataset.userId); // "12345"
+    console.log(card.dataset.userRole); // "admin"
+&lt;/script&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Details & Summary (Accordion)</h3>
+                
+                <pre><code>&lt;details&gt;
+    &lt;summary&gt;Click to expand&lt;/summary&gt;
+    &lt;p&gt;Hidden content that appears when expanded.&lt;/p&gt;
+    &lt;p&gt;More detailed information here.&lt;/p&gt;
+&lt;/details&gt;
+
+&lt;details open&gt;
+    &lt;summary&gt;Initially expanded section&lt;/summary&gt;
+    &lt;p&gt;This content is visible by default.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Dialog Modal</h3>
+                
+                <pre><code>&lt;button onclick="document.getElementById('myDialog').showModal()"&gt;
+    Open Dialog
+&lt;/button&gt;
+
+&lt;dialog id="myDialog"&gt;
+    &lt;h2&gt;Dialog Title&lt;/h2&gt;
+    &lt;p&gt;This is a native HTML dialog.&lt;/p&gt;
+    &lt;button onclick="document.getElementById('myDialog').close()"&gt;
+        Close
+    &lt;/button&gt;
+&lt;/dialog&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Template Element</h3>
+                
+                <pre><code>&lt;template id="user-template"&gt;
+    &lt;div class="user-card"&gt;
+        &lt;h3&gt;&lt;/h3&gt;
+        &lt;p&gt;Email: &lt;span class="email"&gt;&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+    const template = document.getElementById('user-template');
+    const clone = template.content.cloneNode(true);
+    clone.querySelector('h3').textContent = 'John Doe';
+    clone.querySelector('.email').textContent = 'john@example.com';
+    document.body.appendChild(clone);
+&lt;/script&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Contenteditable and Noscript</h3>
+                
+                <pre><code>&lt;!-- Editable content --&gt;
+&lt;div contenteditable="true"&gt;
+    You can edit this text directly in the browser.
+&lt;/div&gt;
+
+&lt;!-- Content for non-JS users --&gt;
+&lt;noscript&gt;
+    &lt;div class="warning"&gt;
+        &lt;p&gt;Please enable JavaScript for the full experience.&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/noscript&gt;</code></pre>
+            </article>
+        </section>
+        <!-- End of Advanced Features Section -->
+
+        <!-- 
+            SECTION 10: ACCESSIBILITY & SEO
+            Professional level - Production best practices
+        -->
+        <section id="accessibility">
+            <h2>🔟 Accessibility & SEO</h2>
+            
+            <article>
+                <h3>ARIA Basics</h3>
+                
+                <pre><code>&lt;!-- ARIA landmarks --&gt;
+&lt;div role="banner"&gt;Header content&lt;/div&gt;
+&lt;nav role="navigation"&gt;Navigation&lt;/nav&gt;
+&lt;main role="main"&gt;Main content&lt;/main&gt;
+&lt;aside role="complementary"&gt;Sidebar&lt;/aside&gt;
+&lt;footer role="contentinfo"&gt;Footer&lt;/footer&gt;
+
+&lt;!-- ARIA labels and descriptions --&gt;
+&lt;button aria-label="Close menu"&gt;X&lt;/button&gt;
+
+&lt;div aria-describedby="description"&gt;
+    &lt;p id="description"&gt;This element has a description.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- ARIA live regions --&gt;
+&lt;div aria-live="polite" aria-atomic="true"&gt;
+    Updates will be announced here.
+&lt;/div&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>Proper Labeling Techniques</h3>
+                
+                <div class="success">
+                    <p><strong>Labeling Best Practices:</strong></p>
+                    <ul>
+                        <li>Always use <code>&lt;label&gt;</code> for form controls</li>
+                        <li>Use <code>aria-label</code> when visual label isn't present</li>
+                        <li>Use <code>aria-labelledby</code> to reference existing text</li>
+                        <li>Provide <code>alt</code> text for all meaningful images</li>
+                        <li>Use <code>title</code> attribute for supplementary info</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article>
+                <h3>Keyboard Navigation</h3>
+                
+                <pre><code>&lt;!-- Tabindex for custom controls --&gt;
+&lt;div tabindex="0" role="button" onclick="handleClick()"&gt;
+    Custom button (focusable)
+&lt;/div&gt;
+
+&lt;!-- Skip link for keyboard users --&gt;
+&lt;a href="#main-content" class="skip-link"&gt;
+    Skip to main content
+&lt;/a&gt;
+
+&lt;main id="main-content" tabindex="-1"&gt;
+    &lt;!-- Main content --&gt;
+&lt;/main&gt;</code></pre>
+            </article>
+
+            <article>
+                <h3>SEO-Friendly Markup</h3>
+                
+                <pre><code>&lt;!-- Structured data with JSON-LD --&gt;
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Article Headline",
+  "author": {
+    "@type": "Person",
+    "name": "Author Name"
+  },
+  "datePublished": "2023-10-01"
+}
+&lt;/script&gt;
+
+&lt;!-- Semantic headings hierarchy --&gt;
+&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;h2&gt;Section Title&lt;/h2&gt;
+&lt;h3&gt;Subsection Title&lt;/h3&gt;
+
+&lt;!-- Meta tags for SEO --&gt;
+&lt;meta name="description" content="Concise, compelling page description"&gt;
+&lt;meta name="keywords" content="relevant, keywords, here"&gt;
+&lt;meta property="og:title" content="Social Media Title"&gt;
+&lt;meta property="og:description" content="Social media description"&gt;
+&lt;meta property="og:image" content="https://example.com/image.jpg"&gt;</code></pre>
+            </article>
+        </section>
+        <!-- End of Accessibility & SEO Section -->
+
+        <!-- 
+            FINAL SECTION: REUSABLE SNIPPETS
+            Production-ready code for real projects
+        -->
+        <section id="snippets">
+            <h2>🧩 Reusable HTML Snippets for Real Projects</h2>
+            <p class="note">Copy-paste ready code for common web components. All snippets follow semantic HTML and accessibility best practices.</p>
+            
+            <div class="snippet-grid">
+                
+                <!-- Snippet 1: Responsive Navigation Bar -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Responsive Navigation Bar</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Mobile-friendly nav with hamburger menu for small screens.</p>
+                        <pre><code>&lt;!-- Responsive Navigation --&gt;
+&lt;nav class="navbar" aria-label="Main navigation"&gt;
+    &lt;div class="nav-container"&gt;
+        &lt;a href="/" class="logo"&gt;Brand&lt;/a&gt;
+        
+        &lt;button class="menu-toggle" 
+                aria-expanded="false" 
+                aria-controls="nav-menu"&gt;
+            &lt;span class="sr-only"&gt;Menu&lt;/span&gt;
+            &lt;span class="hamburger"&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        
+        &lt;ul id="nav-menu" class="nav-menu"&gt;
+            &lt;li&gt;&lt;a href="/" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/nav&gt;
+
+&lt;style&gt;
+.navbar { background: #333; padding: 1rem; }
+.nav-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+.logo { color: white; text-decoration: none; font-size: 1.5rem; }
+.nav-menu { display: flex; gap: 2rem; list-style: none; }
+.nav-menu a { color: white; text-decoration: none; }
+.menu-toggle { display: none; background: none; border: none; color: white; }
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-menu { 
+        display: none; 
+        flex-direction: column; 
+        position: absolute; 
+        top: 100%; left: 0; 
+        width: 100%; 
+        background: #333; 
+        padding: 1rem; 
+    }
+    .nav-menu.active { display: flex; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 2: Landing Page Hero Section -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Landing Page Hero Section</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Eye-catching hero section with call-to-action.</p>
+                        <pre><code>&lt;!-- Hero Section --&gt;
+&lt;section class="hero" aria-labelledby="hero-title"&gt;
+    &lt;div class="hero-content"&gt;
+        &lt;h1 id="hero-title"&gt;Transform Your Digital Presence&lt;/h1&gt;
+        &lt;p class="hero-subtitle"&gt;Create stunning websites that convert visitors into customers.&lt;/p&gt;
+        &lt;div class="hero-actions"&gt;
+            &lt;a href="/start" class="btn btn-primary"&gt;Get Started&lt;/a&gt;
+            &lt;a href="/demo" class="btn btn-secondary"&gt;View Demo&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="hero-image"&gt;
+        &lt;img src="hero-image.jpg" alt="Dashboard interface showing analytics" loading="lazy"&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.hero { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 4rem; 
+    align-items: center; 
+    padding: 4rem 2rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+.hero-content { max-width: 600px; }
+#hero-title { font-size: 3rem; margin-bottom: 1rem; }
+.hero-subtitle { font-size: 1.25rem; color: #666; margin-bottom: 2rem; }
+.hero-actions { display: flex; gap: 1rem; }
+.btn { padding: 0.75rem 1.5rem; border-radius: 4px; text-decoration: none; }
+.btn-primary { background: #2563eb; color: white; }
+.btn-secondary { border: 2px solid #2563eb; color: #2563eb; }
+@media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    #hero-title { font-size: 2rem; }
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 3: Login Form -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Accessible Login Form</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Secure, accessible login form with validation.</p>
+                        <pre><code>&lt;!-- Login Form --&gt;
+&lt;form class="login-form" method="POST" action="/login"&gt;
+    &lt;h2&gt;Sign In&lt;/h2&gt;
+    
+    &lt;div class="form-group"&gt;
+        &lt;label for="email"&gt;Email Address&lt;/label&gt;
+        &lt;input type="email" 
+               id="email" 
+               name="email" 
+               required 
+               autocomplete="email" 
+               aria-describedby="email-help"&gt;
+        &lt;small id="email-help"&gt;Enter your registered email address&lt;/small&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-group"&gt;
+        &lt;label for="password"&gt;Password&lt;/label&gt;
+        &lt;input type="password" 
+               id="password" 
+               name="password" 
+               required 
+               minlength="8" 
+               autocomplete="current-password"&gt;
+        &lt;button type="button" class="show-password" aria-label="Show password"&gt;👁️&lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="form-options"&gt;
+        &lt;label&gt;
+            &lt;input type="checkbox" name="remember"&gt; Remember me
+        &lt;/label&gt;
+        &lt;a href="/forgot-password"&gt;Forgot password?&lt;/a&gt;
+    &lt;/div&gt;
+    
+    &lt;button type="submit" class="btn-submit"&gt;Sign In&lt;/button&gt;
+    
+    &lt;div class="form-footer"&gt;
+        &lt;p&gt;Don't have an account? &lt;a href="/register"&gt;Sign up&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/form&gt;
+
+&lt;style&gt;
+.login-form { 
+    max-width: 400px; 
+    margin: 2rem auto; 
+    padding: 2rem; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+}
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+.form-group input { 
+    width: 100%; 
+    padding: 0.75rem; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+}
+.show-password { 
+    position: absolute; 
+    right: 10px; 
+    top: 35px; 
+    background: none; 
+    border: none; 
+    cursor: pointer; 
+}
+.form-options { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 1.5rem; 
+}
+.btn-submit { 
+    width: 100%; 
+    padding: 0.75rem; 
+    background: #2563eb; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+.form-footer { margin-top: 1.5rem; text-align: center; }
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 4: Product Card -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Product Card</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>E-commerce product card with rating and price.</p>
+                        <pre><code>&lt;!-- Product Card --&gt;
+&lt;article class="product-card"&gt;
+    &lt;div class="product-image"&gt;
+        &lt;img src="product.jpg" alt="Blue running shoes with white soles" loading="lazy"&gt;
+        &lt;span class="product-badge"&gt;Sale&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="product-content"&gt;
+        &lt;h3 class="product-title"&gt;&lt;a href="/product/1"&gt;Premium Running Shoes&lt;/a&gt;&lt;/h3&gt;
+        
+        &lt;div class="product-rating" aria-label="Rated 4.5 out of 5 stars"&gt;
+            &lt;span class="stars"&gt;★★★★☆&lt;/span&gt;
+            &lt;span class="rating-text"&gt;(4.5/5)&lt;/span&gt;
+        &lt;/div&gt;
+        
+        &lt;p class="product-description"&gt;Lightweight running shoes with superior cushioning for long-distance comfort.&lt;/p&gt;
+        
+        &lt;div class="product-price"&gt;
+            &lt;span class="current-price"&gt;$89.99&lt;/span&gt;
+            &lt;span class="original-price"&gt;$119.99&lt;/span&gt;
+        &lt;/div&gt;
+        
+        &lt;button class="add-to-cart" 
+                aria-label="Add Premium Running Shoes to cart"&gt;
+            Add to Cart
+        &lt;/button&gt;
+    &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;style&gt;
+.product-card { 
+    border: 1px solid #e2e8f0; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    max-width: 300px; 
+}
+.product-image { position: relative; }
+.product-image img { width: 100%; height: 200px; object-fit: cover; }
+.product-badge { 
+    position: absolute; 
+    top: 10px; right: 10px; 
+    background: #ef4444; 
+    color: white; 
+    padding: 0.25rem 0.5rem; 
+    border-radius: 4px; 
+    font-size: 0.875rem; 
+}
+.product-content { padding: 1rem; }
+.product-title { margin-bottom: 0.5rem; }
+.product-title a { color: #1e293b; text-decoration: none; }
+.product-rating { margin-bottom: 0.75rem; color: #f59e0b; }
+.product-description { 
+    color: #64748b; 
+    font-size: 0.875rem; 
+    margin-bottom: 1rem; 
+}
+.product-price { margin-bottom: 1rem; }
+.current-price { font-size: 1.5rem; font-weight: bold; color: #1e293b; }
+.original-price { 
+    font-size: 1rem; 
+    color: #94a3b8; 
+    text-decoration: line-through; 
+    margin-left: 0.5rem; 
+}
+.add-to-cart { 
+    width: 100%; 
+    padding: 0.75rem; 
+    background: #2563eb; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 5: Pricing Table -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Pricing Table</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Three-tier pricing comparison table.</p>
+                        <pre><code>&lt;!-- Pricing Table --&gt;
+&lt;section class="pricing" aria-labelledby="pricing-title"&gt;
+    &lt;h2 id="pricing-title"&gt;Choose Your Plan&lt;/h2&gt;
+    &lt;p class="pricing-subtitle"&gt;Select the perfect plan for your needs&lt;/p&gt;
+    
+    &lt;div class="pricing-cards"&gt;
+        &lt;!-- Basic Plan --&gt;
+        &lt;article class="pricing-card"&gt;
+            &lt;header class="pricing-header"&gt;
+                &lt;h3&gt;Basic&lt;/h3&gt;
+                &lt;div class="price"&gt;
+                    &lt;span class="currency"&gt;$&lt;/span&gt;
+                    &lt;span class="amount"&gt;19&lt;/span&gt;
+                    &lt;span class="period"&gt;/month&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+            
+            &lt;ul class="features"&gt;
+                &lt;li&gt;✓ Up to 5 projects&lt;/li&gt;
+                &lt;li&gt;✓ 10GB storage&lt;/li&gt;
+                &lt;li&gt;✓ Basic support&lt;/li&gt;
+                &lt;li&gt;✗ Advanced analytics&lt;/li&gt;
+                &lt;li&gt;✗ Custom domain&lt;/li&gt;
+            &lt;/ul&gt;
+            
+            &lt;button class="pricing-button"&gt;Get Started&lt;/button&gt;
+        &lt;/article&gt;
+        
+        &lt;!-- Pro Plan (Featured) --&gt;
+        &lt;article class="pricing-card featured"&gt;
+            &lt;div class="badge"&gt;Most Popular&lt;/div&gt;
+            &lt;header class="pricing-header"&gt;
+                &lt;h3&gt;Professional&lt;/h3&gt;
+                &lt;div class="price"&gt;
+                    &lt;span class="currency"&gt;$&lt;/span&gt;
+                    &lt;span class="amount"&gt;49&lt;/span&gt;
+                    &lt;span class="period"&gt;/month&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+            
+            &lt;ul class="features"&gt;
+                &lt;li&gt;✓ Up to 50 projects&lt;/li&gt;
+                &lt;li&gt;✓ 100GB storage&lt;/li&gt;
+                &lt;li&gt;✓ Priority support&lt;/li&gt;
+                &lt;li&gt;✓ Advanced analytics&lt;/li&gt;
+                &lt;li&gt;✓ Custom domain&lt;/li&gt;
+            &lt;/ul&gt;
+            
+            &lt;button class="pricing-button primary"&gt;Get Started&lt;/button&gt;
+        &lt;/article&gt;
+        
+        &lt;!-- Enterprise Plan --&gt;
+        &lt;article class="pricing-card"&gt;
+            &lt;header class="pricing-header"&gt;
+                &lt;h3&gt;Enterprise&lt;/h3&gt;
+                &lt;div class="price"&gt;
+                    &lt;span class="currency"&gt;$&lt;/span&gt;
+                    &lt;span class="amount"&gt;99&lt;/span&gt;
+                    &lt;span class="period"&gt;/month&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+            
+            &lt;ul class="features"&gt;
+                &lt;li&gt;✓ Unlimited projects&lt;/li&gt;
+                &lt;li&gt;✓ 1TB storage&lt;/li&gt;
+                &lt;li&gt;✓ 24/7 support&lt;/li&gt;
+                &lt;li&gt;✓ Advanced analytics&lt;/li&gt;
+                &lt;li&gt;✓ Custom domain&lt;/li&gt;
+            &lt;/ul&gt;
+            
+            &lt;button class="pricing-button"&gt;Contact Sales&lt;/button&gt;
+        &lt;/article&gt;
+    &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.pricing { text-align: center; padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; }
+.pricing-subtitle { color: #64748b; margin-bottom: 3rem; }
+.pricing-cards { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem; 
+}
+.pricing-card { 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+    padding: 2rem; 
+    position: relative; 
+}
+.pricing-card.featured { 
+    border-color: #2563eb; 
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1); 
+}
+.badge { 
+    position: absolute; 
+    top: -12px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    background: #2563eb; 
+    color: white; 
+    padding: 0.25rem 1rem; 
+    border-radius: 20px; 
+    font-size: 0.875rem; 
+}
+.pricing-header { margin-bottom: 2rem; }
+.price { font-size: 3rem; font-weight: bold; color: #1e293b; }
+.currency { font-size: 1.5rem; vertical-align: top; }
+.period { font-size: 1rem; color: #64748b; }
+.features { 
+    list-style: none; 
+    margin-bottom: 2rem; 
+    text-align: left; 
+}
+.features li { padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; }
+.pricing-button { 
+    width: 100%; 
+    padding: 0.75rem; 
+    border: 2px solid #2563eb; 
+    background: white; 
+    color: #2563eb; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+.pricing-button.primary { background: #2563eb; color: white; }
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 6: Blog Layout -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Blog Layout</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Complete blog layout with sidebar and comments.</p>
+                        <pre><code>&lt;!-- Blog Layout --&gt;
+&lt;main class="blog-container"&gt;
+    &lt;article class="blog-post"&gt;
+        &lt;header class="post-header"&gt;
+            &lt;h1&gt;The Future of Web Development&lt;/h1&gt;
+            &lt;div class="post-meta"&gt;
+                &lt;img src="author.jpg" alt="Author photo" class="author-avatar"&gt;
+                &lt;div&gt;
+                    &lt;span class="author-name"&gt;Jane Smith&lt;/span&gt;
+                    &lt;time datetime="2023-10-01"&gt;October 1, 2023&lt;/time&gt;
+                    &lt;span class="read-time"&gt;5 min read&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/header&gt;
+        
+        &lt;div class="post-content"&gt;
+            &lt;p&gt;Web development continues to evolve at a rapid pace...&lt;/p&gt;
+            
+            &lt;h2&gt;Key Trends&lt;/h2&gt;
+            &lt;p&gt;Progressive Web Apps are changing how we think about mobile...&lt;/p&gt;
+            
+            &lt;blockquote&gt;
+                &lt;p&gt;The only way to predict the future is to create it.&lt;/p&gt;
+                &lt;footer&gt;— Peter Drucker&lt;/footer&gt;
+            &lt;/blockquote&gt;
+            
+            &lt;h3&gt;Conclusion&lt;/h3&gt;
+            &lt;p&gt;The future looks bright for web developers...&lt;/p&gt;
+        &lt;/div&gt;
+        
+        &lt;footer class="post-footer"&gt;
+            &lt;div class="tags"&gt;
+                &lt;a href="/tag/webdev" rel="tag"&gt;#webdev&lt;/a&gt;
+                &lt;a href="/tag/future" rel="tag"&gt;#future&lt;/a&gt;
+                &lt;a href="/tag/trends" rel="tag"&gt;#trends&lt;/a&gt;
+            &lt;/div&gt;
+            
+            &lt;div class="share"&gt;
+                &lt;button aria-label="Share on Twitter"&gt;🐦&lt;/button&gt;
+                &lt;button aria-label="Share on LinkedIn"&gt;💼&lt;/button&gt;
+                &lt;button aria-label="Share on Facebook"&gt;📘&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/footer&gt;
+        
+        &lt;section class="comments" aria-labelledby="comments-title"&gt;
+            &lt;h2 id="comments-title"&gt;Comments (3)&lt;/h2&gt;
+            
+            &lt;article class="comment"&gt;
+                &lt;header&gt;
+                    &lt;img src="user1.jpg" alt="User avatar"&gt;
+                    &lt;div&gt;
+                        &lt;strong&gt;John Doe&lt;/strong&gt;
+                        &lt;time datetime="2023-10-02"&gt;Yesterday&lt;/time&gt;
+                    &lt;/div&gt;
+                &lt;/header&gt;
+                &lt;p&gt;Great insights! I completely agree about PWAs.&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+    &lt;/article&gt;
+    
+    &lt;aside class="sidebar"&gt;
+        &lt;section class="about-author"&gt;
+            &lt;h3&gt;About the Author&lt;/h3&gt;
+            &lt;img src="author.jpg" alt="Jane Smith"&gt;
+            &lt;p&gt;Jane is a senior web developer with 10 years of experience...&lt;/p&gt;
+        &lt;/section&gt;
+        
+        &lt;section class="related-posts"&gt;
+            &lt;h3&gt;Related Posts&lt;/h3&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/post/1"&gt;CSS Grid vs Flexbox&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/post/2"&gt;JavaScript Best Practices&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;style&gt;
+.blog-container { 
+    display: grid; 
+    grid-template-columns: 1fr 300px; 
+    gap: 4rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 2rem; 
+}
+.post-header { margin-bottom: 2rem; }
+.post-meta { 
+    display: flex; 
+    align-items: center; 
+    gap: 1rem; 
+    margin-top: 1rem; 
+}
+.author-avatar { width: 50px; height: 50px; border-radius: 50%; }
+.post-content { 
+    line-height: 1.8; 
+    margin-bottom: 3rem; 
+}
+.post-content h2 { margin-top: 2rem; }
+blockquote { 
+    border-left: 4px solid #2563eb; 
+    padding-left: 1rem; 
+    margin: 2rem 0; 
+    color: #64748b; 
+}
+.post-footer { 
+    border-top: 1px solid #e2e8f0; 
+    padding-top: 2rem; 
+    margin-bottom: 3rem; 
+}
+.tags { margin-bottom: 1rem; }
+.tags a { 
+    background: #f1f5f9; 
+    padding: 0.25rem 0.5rem; 
+    border-radius: 4px; 
+    margin-right: 0.5rem; 
+    text-decoration: none; 
+}
+.share button { 
+    background: none; 
+    border: none; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+    margin-right: 0.5rem; 
+}
+.comment { 
+    border: 1px solid #e2e8f0; 
+    padding: 1rem; 
+    border-radius: 8px; 
+    margin-bottom: 1rem; 
+}
+.comment header { 
+    display: flex; 
+    align-items: center; 
+    gap: 1rem; 
+    margin-bottom: 0.5rem; 
+}
+.sidebar section { margin-bottom: 3rem; }
+.related-posts ul { list-style: none; }
+.related-posts li { margin-bottom: 0.5rem; }
+@media (max-width: 768px) {
+    .blog-container { grid-template-columns: 1fr; }
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 7: Contact Form -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Contact Form</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Complete contact form with validation and status messages.</p>
+                        <pre><code>&lt;!-- Contact Form --&gt;
+&lt;section class="contact-form-section" aria-labelledby="contact-title"&gt;
+    &lt;h2 id="contact-title"&gt;Get In Touch&lt;/h2&gt;
+    &lt;p&gt;Fill out the form below and we'll get back to you within 24 hours.&lt;/p&gt;
+    
+    &lt;form class="contact-form" method="POST" action="/contact" novalidate&gt;
+        &lt;div class="form-row"&gt;
+            &lt;div class="form-group"&gt;
+                &lt;label for="first-name"&gt;First Name *&lt;/label&gt;
+                &lt;input type="text" 
+                       id="first-name" 
+                       name="first_name" 
+                       required 
+                       minlength="2" 
+                       aria-describedby="first-name-help"&gt;
+                &lt;small id="first-name-help"&gt;Your given name&lt;/small&gt;
+            &lt;/div&gt;
+            
+            &lt;div class="form-group"&gt;
+                &lt;label for="last-name"&gt;Last Name *&lt;/label&gt;
+                &lt;input type="text" 
+                       id="last-name" 
+                       name="last_name" 
+                       required 
+                       minlength="2"&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="form-group"&gt;
+            &lt;label for="email"&gt;Email Address *&lt;/label&gt;
+            &lt;input type="email" 
+                   id="email" 
+                   name="email" 
+                   required 
+                   pattern="[^@\s]+@[^@\s]+\.[^@\s]+"&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="form-group"&gt;
+            &lt;label for="subject"&gt;Subject *&lt;/label&gt;
+            &lt;select id="subject" name="subject" required&gt;
+                &lt;option value=""&gt;Select a subject&lt;/option&gt;
+                &lt;option value="support"&gt;Technical Support&lt;/option&gt;
+                &lt;option value="sales"&gt;Sales Inquiry&lt;/option&gt;
+                &lt;option value="feedback"&gt;Feedback&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="form-group"&gt;
+            &lt;label for="message"&gt;Message *&lt;/label&gt;
+            &lt;textarea id="message" 
+                      name="message" 
+                      rows="6" 
+                      required 
+                      minlength="10" 
+                      maxlength="1000" 
+                      placeholder="How can we help you?"&gt;&lt;/textarea&gt;
+            &lt;small&gt;Maximum 1000 characters&lt;/small&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="form-group"&gt;
+            &lt;label&gt;
+                &lt;input type="checkbox" name="newsletter" checked&gt;
+                Subscribe to newsletter
+            &lt;/label&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="form-group"&gt;
+            &lt;div class="g-recaptcha" data-sitekey="your-site-key"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;button type="submit" class="submit-button"&gt;Send Message&lt;/button&gt;
+        
+        &lt;div class="form-status" role="status" aria-live="polite"&gt;&lt;/div&gt;
+    &lt;/form&gt;
+&lt;/section&gt;
+
+&lt;style&gt;
+.contact-form-section { 
+    max-width: 800px; 
+    margin: 3rem auto; 
+    padding: 2rem; 
+}
+.form-row { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem; 
+}
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { 
+    display: block; 
+    margin-bottom: 0.5rem; 
+    font-weight: bold; 
+}
+.form-group input, 
+.form-group select, 
+.form-group textarea { 
+    width: 100%; 
+    padding: 0.75rem; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    font-family: inherit; 
+}
+.form-group small { 
+    display: block; 
+    margin-top: 0.25rem; 
+    color: #64748b; 
+}
+.submit-button { 
+    padding: 1rem 2rem; 
+    background: #2563eb; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    font-size: 1rem; 
+}
+.form-status { 
+    margin-top: 1rem; 
+    padding: 1rem; 
+    border-radius: 4px; 
+}
+@media (max-width: 768px) {
+    .form-row { grid-template-columns: 1fr; }
+}
+&lt;/style&gt;</code></pre>
+                    </div>
+                </article>
+                
+                <!-- Snippet 8: Footer with Social Links -->
+                <article class="snippet">
+                    <div class="snippet-header">
+                        <h3>Footer with Social Links</h3>
+                    </div>
+                    <div class="snippet-content">
+                        <p>Complete website footer with navigation, social media, and legal info.</p>
+                        <pre><code>&lt;!-- Website Footer --&gt;
+&lt;footer class="site-footer" role="contentinfo"&gt;
+    &lt;div class="footer-content"&gt;
+        &lt;div class="footer-section"&gt;
+            &lt;h3 class="footer-logo"&gt;BrandName&lt;/h3&gt;
+            &lt;p&gt;Creating amazing web experiences since 2010.&lt;/p&gt;
+            
+            &lt;div class="social-links"&gt;
+                &lt;a href="https://twitter.com" 
+                   aria-label="Follow us on Twitter" 
+                   target="_blank" 
+                   rel="noopener noreferrer"&gt;
+                    &lt;span aria-hidden="true"&gt;🐦&lt;/span&gt;
+                &lt;/a&gt;
+                &lt;a href="https://facebook.com" 
+                   aria-label="Like us on Facebook" 
+                   target="_blank" 
+                   rel="noopener noreferrer"&gt;
+                    &lt;span aria-hidden="true"&gt;📘&lt;/span&gt;
+                &lt;/a&gt;
+                &lt;a href="https://linkedin.com" 
+                   aria-label="Connect on LinkedIn" 
+                   target="_blank" 
+                   rel="noopener noreferrer"&gt;
+                    &lt;span aria-hidden="true"&gt;💼&lt;/span&gt;
+                &lt;/a&gt;
+                &lt;a href="https://github.com" 
+                   aria-label="View our GitHub" 
+                   target="_blank" 
+                   rel="noopener noreferrer"&gt;
+                    &lt;span aria-hidden="true"&gt;🐙&lt;/span&gt;
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="footer-section"&gt;
+            &lt;h4&gt;Quick Links&lt;/h4&gt;
+            &lt;ul class="footer-links"&gt;
+                &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/about"&gt;About Us&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/portfolio"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="footer-section"&gt;
+            &lt;h4&gt;Resources&lt;/h4&gt;
+            &lt;ul class="footer-links"&gt;
+                &lt;li&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/docs"&gt;Documentation&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/support"&gt;Support&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/faq"&gt;FAQ&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="footer-section"&gt;
+            &lt;h4&gt;Contact Info&lt;/h4&gt;
+            &lt;address&gt;
+                &lt;p&gt;123 Web Street&lt;br&gt;
+                   Digital City, DC 10101&lt;/p&gt;
+                &lt;p&gt;Phone: &lt;a href="tel:+1234567890"&gt;(123) 456-7890&lt;/a&gt;&lt;/p&gt;
+                &lt;p&gt;Email: &lt;a href="mailto:info@example.com"&gt;info@example.com&lt;/a&gt;&lt;/p&gt;
+            &lt;/address&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="footer-bottom"&gt;
+        &lt;p&gt;&amp;copy; &lt;span id="current-year"&gt;2023&lt;/span&gt; BrandName. All rights reserved.&lt;/p&gt;
+        &lt;ul class="legal-links"&gt;
+            &lt;li&gt;&lt;a href="/privacy"&gt;Privacy Policy&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/terms"&gt;Terms of Service&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/cookies"&gt;Cookie Policy&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="/sitemap"&gt;Sitemap&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/footer&gt;
+
+&lt;style&gt;
+.site-footer { 
+    background: #1e293b; 
+    color: #cbd5e1; 
+    padding: 3rem 2rem 1rem; 
+    margin-top: 4rem; 
+}
+.footer-content { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 3rem; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+.footer-logo { color: white; margin-bottom: 1rem; }
+.social-links { 
+    display: flex; 
+    gap: 1rem; 
+    margin-top: 1rem; 
+}
+.social-links a { 
+    display: inline-block; 
+    font-size: 1.5rem; 
+    color: #cbd5e1; 
+    text-decoration: none; 
+}
+.social-links a:hover { color: white; }
+.footer-section h4 { 
+    color: white; 
+    margin-bottom: 1rem; 
+    font-size: 1.1rem; 
+}
+.footer-links { 
+    list-style: none; 
+}
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-links a { 
+    color: #cbd5e1; 
+    text-decoration: none; 
+}
+.footer-links a:hover { 
+    color: white; 
+    text-decoration: underline; 
+}
+address p { margin-bottom: 0.5rem; }
+address a { color: #cbd5e1; }
+.footer-bottom { 
+    border-top: 1px solid #334155; 
+    padding-top: 2rem; 
+    margin-top: 3rem; 
+    text-align: center; 
+}
+.legal-links { 
+    display: flex; 
+    justify-content: center; 
+    gap: 2rem; 
+    list-style: none; 
+    margin-top: 1rem; 
+}
+.legal-links a { color: #94a3b8; text-decoration: none; }
+@media (max-width: 768px) {
+    .legal-links { flex-direction: column; gap: 0.5rem; }
+}
+&lt;/style&gt;
+
+&lt;script&gt;
+    // Auto-update copyright year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+&lt;/script&gt;</code></pre>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- End of Snippets Section -->
+    </main>
+
+    <!-- ============================================
+        PAGE FOOTER - Copyright and closing notes
+    ============================================= -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-logo">HTML5 Master Reference</h3>
+                <p>A comprehensive HTML5 guide for learning, teaching, and daily reference.</p>
+                <p><small>Pure HTML5 • No Dependencies • Accessible • SEO-Friendly</small></p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Quick Reference</h4>
+                <ul class="footer-links">
+                    <li><a href="#structure">Document Structure</a></li>
+                    <li><a href="#semantic">Semantic HTML</a></li>
+                    <li><a href="#forms">Forms</a></li>
+                    <li><a href="#accessibility">Accessibility</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Sections</h4>
+                <ul class="footer-links">
+                    <li><a href="#introduction">1. Introduction</a></li>
+                    <li><a href="#text">3. Text Elements</a></li>
+                    <li><a href="#lists-tables">5. Lists & Tables</a></li>
+                    <li><a href="#snippets">10. Ready Snippets</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Usage</h4>
+                <p>This file is self-contained. Save it as <code>html-master-reference.html</code> and open in any browser.</p>
+                <p>Ideal for learning, teaching, and daily development reference.</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year">2023</span> HTML5 Master Reference. Created for educational purposes.</p>
+            <p>Follows W3C standards and Web Content Accessibility Guidelines (WCAG).</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+        FINAL JAVASCRIPT FOR INTERACTIVE ELEMENTS
+        Minimal JS for functionality without dependencies
+    ============================================= -->
+    <script>
+        // Auto-update copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle functionality
+        const menuToggle = document.querySelector('.menu-toggle');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                const menu = document.querySelector('.nav-menu');
+                const expanded = this.getAttribute('aria-expanded') === 'true' || false;
+                this.setAttribute('aria-expanded', !expanded);
+                menu.classList.toggle('active');
+            });
+        }
+        
+        // Show password toggle for login form
+        const showPasswordButtons = document.querySelectorAll('.show-password');
+        showPasswordButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const passwordInput = this.previousElementSibling;
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.setAttribute('aria-label', 
+                    type === 'password' ? 'Show password' : 'Hide password');
+            });
+        });
+        
+        // Update range input value display
+        const rangeInputs = document.querySelectorAll('input[type="range"]');
+        rangeInputs.forEach(input => {
+            const valueDisplay = document.getElementById(input.id + '-value');
+            if (valueDisplay) {
+                input.addEventListener('input', function() {
+                    valueDisplay.textContent = this.value + (this.dataset.suffix || '');
+                });
+            }
+        });
+        
+        // Form validation feedback
+        const forms = document.querySelectorAll('form');
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    // Add visual feedback for invalid fields
+                    const invalidFields = this.querySelectorAll(':invalid');
+                    invalidFields.forEach(field => {
+                        field.style.borderColor = '#ef4444';
+                    });
+                }
+            });
+            
+            // Remove error styling when user starts typing
+            const inputs = form.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    this.style.borderColor = '';
+                });
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Update URL without page jump
+                        history.pushState(null, null, href);
+                    }
+                }
+            });
+        });
+        
+        // Keyboard navigation for dialogs
+        const dialogs = document.querySelectorAll('dialog');
+        dialogs.forEach(dialog => {
+            dialog.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    this.close();
+                }
+            });
+        });
+        
+        // Initialize any details/summary elements
+        const details = document.querySelectorAll('details');
+        details.forEach(detail => {
+            detail.addEventListener('toggle', function() {
+                console.log(this.open ? 'Expanded' : 'Collapsed', this);
+            });
+        });
+    </script>
+</body>
+</html>
